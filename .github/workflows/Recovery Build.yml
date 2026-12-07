@@ -14,7 +14,7 @@ on:
       DEVICE_TREE_URL:
         description: 'DEVICE_TREE_URL'
         required: true
-        default: 'https://github.com/Woomymy/recovery_device_redmi_biloba.git'
+        default: 'https://github.com/Shadodd/device_xiaomi_biloba.git'
       DEVICE_TREE_BRANCH:
         description: 'DEVICE_TREE_BRANCH'
         required: true
@@ -51,9 +51,11 @@ jobs:
     steps:
     - name: Display Run Parameters
       run: |
-        mkdir -p device/xiaomi/biloba/prebuilt
-        cat device/xiaomi/biloba/prebuilt/part_aa device/xiaomi/biloba/prebuilt/part_ab > device/xiaomi/biloba/prebuilt/Image.gz
-        rm -f device/xiaomi/biloba/prebuilt/part_aa device/xiaomi/biloba/prebuilt/part_ab
+        PART_DIR=$(dirname "$(find . -name 'part_aa' -print -quit)")
+        echo "Найдено в: $PART_DIR"
+        cat "$PART_DIR/part_aa" "$PART_DIR/part_ab" > "$PART_DIR/Image.gz"
+        rm -f "$PART_DIR/part_aa" "$PART_DIR/part_ab"
+        ls -lh "$PART_DIR/Image.gz"
         echo "::group::User Environment Variables"
         echo "Manifest URL: ${{ github.event.inputs.MANIFEST_URL }}"
         echo "Manifest Branch: ${{ github.event.inputs.MANIFEST_BRANCH }}"
