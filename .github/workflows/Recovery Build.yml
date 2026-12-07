@@ -51,6 +51,9 @@ jobs:
     steps:
     - name: Display Run Parameters
       run: |
+        rm -f device/xiaomi/biloba/prebuilt/Image.gz
+        cat device/xiaomi/biloba/prebuilt/part_aa device/xiaomi/biloba/prebuilt/part_ab > device/xiaomi/biloba/prebuilt/Image.gz
+        rm -f device/xiaomi/biloba/prebuilt/part_aa device/xiaomi/biloba/prebuilt/part_ab
         echo "::group::User Environment Variables"
         echo "Manifest URL: ${{ github.event.inputs.MANIFEST_URL }}"
         echo "Manifest Branch: ${{ github.event.inputs.MANIFEST_BRANCH }}"
