@@ -51,11 +51,6 @@ jobs:
     steps:
     - name: Display Run Parameters
       run: |
-        PART_DIR=$(dirname "$(find . -name 'part_aa' -print -quit)")
-        echo "Найдено в: $PART_DIR"
-        cat "$PART_DIR/part_aa" "$PART_DIR/part_ab" > "$PART_DIR/Image.gz"
-        rm -f "$PART_DIR/part_aa" "$PART_DIR/part_ab"
-        ls -lh "$PART_DIR/Image.gz"
         echo "::group::User Environment Variables"
         echo "Manifest URL: ${{ github.event.inputs.MANIFEST_URL }}"
         echo "Manifest Branch: ${{ github.event.inputs.MANIFEST_BRANCH }}"
@@ -127,6 +122,11 @@ jobs:
     - name: Clone device tree
       run: |
         git clone ${{ github.event.inputs.DEVICE_TREE_URL }} -b ${{ github.event.inputs.DEVICE_TREE_BRANCH }} ./${{ github.event.inputs.DEVICE_PATH }}
+        PART_DIR=$(dirname "$(find . -name 'part_aa' -print -quit)")
+        echo "Найдено в: $PART_DIR"
+        cat "$PART_DIR/part_aa" "$PART_DIR/part_ab" > "$PART_DIR/Image.gz"
+        rm -f "$PART_DIR/part_aa" "$PART_DIR/part_ab"
+        ls -lh "$PART_DIR/Image.gz"
       working-directory: ${{ steps.pwd.outputs.workspace-folder }}
 
     - name: Clone common tree
